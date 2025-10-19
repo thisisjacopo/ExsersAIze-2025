@@ -794,7 +794,7 @@ html.is-animating .transition-fade {
   width: 100%;
   display: flex;
   flex-direction: column;
-  background-image: url('../resources/fondo.png');
+  -webkit-background-image: image('../resources/fondo.png');
 }
 
 

@@ -3,7 +3,7 @@ const router = express.Router();
 const Routine = require('../models/routine.js');
 const User = require('../models/user');
 const Exercise = require('../models/exercise');
-const uploadCloud = require('../config/cloudinary.js')
+const uploadCloud = require('../config/cloudinary.js');
 
 // Middleware to check if user is logged in
 router.use((req, res, next) => {
@@ -38,17 +38,17 @@ router.get('/profile', async (req, res, next) => {
   }
 });
 
-
 // Profile edit form route
-router.get('/edit', function (req, res, next) => {
+router.get('/edit', function (req, res, next) {
   let query = {
     user: req.session.currentUser._id
   }
   let user1;
   User.findById(req.session.currentUser._id)
-    .then(user => user1 = user)
-  Routine.find(query)
-    .populate('user')
+    .then(user => {
+      user1 = user;
+      return Routine.find(query).populate('user');
+    })
     .then(routines => res.render('personal/edit', {
       routines,
       user1
@@ -87,7 +87,7 @@ router.post('/addroutine', async (req, res) => {
       userId,
       { $push: { routines: newRoutine._id } },
       { new: true }
-    });
+    );
     
     // Handle both AJAX and form submissions
     if (req.headers['content-type'] && req.headers['content-type'].includes('application/json')) {
@@ -108,31 +108,31 @@ router.post('/addroutine', async (req, res) => {
   }
 });
 
+// Move exercise between routines
 router.get('/:routineId/move/:exerciseId/to/:targetRoutineId', (req, res, next) => {
- 
-  let {routineId,exerciseId,targetRoutineId} = req.params
+  let {routineId, exerciseId, targetRoutineId} = req.params;
 
   Promise.all([
     Routine.findByIdAndUpdate(routineId, { $pull: { exercises: exerciseId }}),
     Routine.findByIdAndUpdate(targetRoutineId, {$push: { exercises: exerciseId }})
   ])
   .then((updatedRoutines) => {
-    const sourceRoutine = updatedRoutines[0]
-    const targetRoutine = updatedRoutines[1]
-    res.status(202).send()
+    const sourceRoutine = updatedRoutines[0];
+    const targetRoutine = updatedRoutines[1];
+    res.status(202).send();
   })
   .catch(err => {
     console.error('Move exercise error:', err);
     res.status(500).send();
-  })
-})
+  });
+});
 
-
+// Add exercise to routine
 router.get('/add/:exerciseId/:routineId', (req, res, next) => {
   let {
     exerciseId,
     routineId
-  } = req.params
+  } = req.params;
   Routine.findByIdAndUpdate({
       _id: routineId
     }, {
@@ -140,31 +140,33 @@ router.get('/add/:exerciseId/:routineId', (req, res, next) => {
         exercises: exerciseId
       }
     })
-    .then(rese => res.json(rese))
-    .catch(err => console.error('Add exercise error:', err))
-})
+    .then(result => res.json(result))
+    .catch(err => console.error('Add exercise error:', err));
+});
 
+// View routine details
 router.get('/routine/:id', (req, res, next) => {
-  let routineId = req.params.id
+  let routineId = req.params.id;
   Routine.findById(routineId)
     .populate('exercises')
     .then(routine => {
       User.findById(req.session.currentUser._id)
         .populate('routines')
         .then(user => {
-          user.routines = user.routines.filter(x=> x._id != routineId )
+          user.routines = user.routines.filter(x => x._id != routineId);
           res.render('personal/routine', {
             user,
             routine
-          })
+          });
         })
-        .catch(err => console.error('Routine view error:', err))
-    })
-})
+        .catch(err => console.error('Routine view error:', err));
+    });
+});
 
+// Delete routine
 router.get('/:id/delete', (req, res, next) => {
-  const user = req.session.currentUser._id
-  const routineId = req.params.id
+  const user = req.session.currentUser._id;
+  const routineId = req.params.id;
   Routine.findByIdAndDelete(routineId)
     .then(routine => {
       return User.findByIdAndUpdate({
@@ -173,27 +175,24 @@ router.get('/:id/delete', (req, res, next) => {
         $pull: {
           routines: routineId
         }
-      })
+      });
     })
-    .then(res.redirect('/personal/profile'))
-    .catch(err => console.error('Delete routine error:', err))
-})
+    .then(() => res.redirect('/personal/profile'))
+    .catch(err => console.error('Delete routine error:', err));
+});
 
-
-
+// Delete exercise from routine
 router.get('/:routineId/exercise/:exerciseId/delete', (req, res, next) => {
-  const routineId = req.params.routineId
-  const exerciseId = req.params.exerciseId
+  const routineId = req.params.routineId;
+  const exerciseId = req.params.exerciseId;
   Routine.findByIdAndUpdate(routineId, {
       $pull: {
         exercises: exerciseId
       }
     })
-    .then(res.redirect('/personal/profile'))
-    .catch(err => console.error('Delete exercise error:', err))
-})
-
-
+    .then(() => res.redirect('/personal/profile'))
+    .catch(err => console.error('Delete exercise error:', err));
+});
 
 // Profile edit route with file upload
 router.post('/:id/edit', uploadCloud.single('photo'), async (req, res, next) => {
@@ -231,7 +230,5 @@ router.post('/:id/edit', uploadCloud.single('photo'), async (req, res, next) => 
     res.redirect('/personal/edit?error=update_failed');
   }
 });
-
-
 
 module.exports = router;
