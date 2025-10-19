@@ -1,0 +1,226 @@
+<div style="min-height: 100vh; color: #ecf0f1; padding: 40px 0;">
+    <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 300px; gap: 40px; padding: 0 30px;">
+        
+        <!-- Left Column: Routines -->
+        <div style="border-radius: 15px; padding: 30px; border: 2px solid #e74c3c;">
+            
+            <!-- Routines Header -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; border-bottom: 2px solid #e74c3c; padding-bottom: 20px;">
+                <div>
+                    <h2 style="color: #ecf0f1; font-size: 1.8em; margin: 0 0 5px 0; font-weight: 600;">Workout Routines</h2>
+                    <p style="color: #bdc3c7; margin: 0; font-size: 0.9em;">Manage your exercise routines</p>
+                </div>
+                <a href="/personal/addroutine" 
+                   style="
+                       display: inline-flex;
+                       align-items: center;
+                       gap: 8px;
+                       padding: 12px 20px;
+                       color: white; 
+                       text-decoration: none; 
+                       border-radius: 8px; 
+                       font-weight: 600; 
+                       font-size: 0.9em;
+                       box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+                       transition: all 0.3s;
+                   "
+                   onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(231, 76, 60, 0.4)';" 
+                   onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(231, 76, 60, 0.3)';">
+                    <span style="font-size: 1.2em;">+</span>
+                    New Routine
+                </a>
+            </div>
+            
+            {{#if routines}}
+            <!-- Routines List -->
+            <div style="display: flex; flex-direction: column; gap: 15px;">
+                {{#each routines}}
+                <div style="
+                    border: 1px solid #e74c3c;
+                    border-radius: 10px;
+                    padding: 20px;
+                    transition: all 0.3s ease;
+                    position: relative;
+                    overflow: hidden;
+                " 
+                onmouseover="this.style.transform='translateX(5px)'; this.style.borderColor='#ff6b6b'; this.style.boxShadow='0 5px 15px rgba(231, 76, 60, 0.2)';" 
+                onmouseout="this.style.transform='translateX(0)'; this.style.borderColor='#e74c3c'; this.style.boxShadow='none';">
+                    
+                    <!-- Left accent line -->
+                    <div style="position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(to bottom, #e74c3c, #ff6b6b);"></div>
+                    
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div style="flex: 1;">
+                            <h3 style="color: #ecf0f1; margin: 0 0 8px 0; font-size: 1.2em; font-weight: 600;">{{this.name}}</h3>
+                            <div style="display: flex; align-items: center; gap: 15px; color: #bdc3c7; font-size: 0.85em;">
+                                <span style="display: flex; align-items: center; gap: 5px;">
+                                    {{this.exercises.length}} exercises
+                                </span>
+                                <span style="display: flex; align-items: center; gap: 5px;">
+                                    Ready
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <!-- Action buttons -->
+                        <div style="display: flex; gap: 8px; margin-left: 20px;">
+                            <a href="/personal/routine/{{this._id}}" 
+                               style="
+                                   padding: 8px 16px;
+                                   background: linear-gradient(135deg, #27ae60, #229954);
+                                   color: white;
+                                   text-decoration: none;
+                                   border-radius: 6px;
+                                   font-size: 0.8em;
+                                   font-weight: 500;
+                                   transition: all 0.2s;
+                               "
+                               onmouseover="this.style.transform='scale(1.05)';" 
+                               onmouseout="this.style.transform='scale(1)';">
+                                View
+                            </a>
+                            <a href="/personal/{{this._id}}/delete" 
+                               style="
+                                   padding: 8px 12px;
+                                   background: linear-gradient(135deg, #e74c3c, #c0392b);
+                                   color: white;
+                                   text-decoration: none;
+                                   border-radius: 6px;
+                                   font-size: 0.8em;
+                                   font-weight: 500;
+                                   transition: all 0.2s;
+                               "
+                               onmouseover="this.style.transform='scale(1.05)';" 
+                               onmouseout="this.style.transform='scale(1)';" 
+                               onclick="return confirm('Delete \"{{this.name}}\"?')">
+                                Delete
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {{/each}}
+            </div>
+            
+            {{else}}
+            <!-- Empty state -->
+            <div style="text-align: center; padding: 40px 20px; color: #bdc3c7;">
+                <h3 style="color: #ecf0f1; margin-bottom: 10px;">No routines yet</h3>
+                <p style="margin-bottom: 25px; font-size: 0.9em;">Create your first workout routine to get started</p>
+                <a href="/personal/addroutine" 
+                   style="display: inline-block; padding: 12px 25px; background: linear-gradient(135deg, #e74c3c, #c0392b); color: white; text-decoration: none; border-radius: 8px; font-weight: 600;">
+                    Create First Routine
+                </a>
+            </div>
+            {{/if}}
+        </div>
+        
+        <!-- Right Column: User Profile -->
+        <div style="border-radius: 15px; padding: 30px; border: 2px solid #e74c3c; height: fit-content;">
+            
+            <!-- Profile Header -->
+            <div style="text-align: center; margin-bottom: 25px; border-bottom: 2px solid #e74c3c; padding-bottom: 20px;">
+                {{#if user1.imgPath}}
+                <div style="
+                    width: 80px;
+                    height: 80px;
+                    border-radius: 50%;
+                    margin: 0 auto 15px;
+                    box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+                    overflow: hidden;
+                    border: 3px solid #e74c3c;
+                ">
+                    <img src="{{user1.imgPath}}" alt="Profile Picture" style="
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        display: block;
+                    ">
+                </div>
+                {{else}}
+                <div style="
+                    width: 80px;
+                    height: 80px;
+                    background: linear-gradient(135deg, #e74c3c, #c0392b);
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    margin: 0 auto 15px;
+                    font-size: 2em;
+                    color: white;
+                    box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+                ">U</div>
+                {{/if}}
+                
+                <h2 style="color: #ecf0f1; margin: 0 0 5px 0; font-size: 1.4em; font-weight: 600;">{{user1.username}}</h2>
+                <p style="color: #bdc3c7; margin: 0; font-size: 0.9em;">{{user1.email}}</p>
+            </div>
+            
+            <!-- Profile Stats -->
+            <div style="margin-bottom: 25px;">
+                <h4 style="color: #ecf0f1; margin: 0 0 15px 0; font-size: 1em;">Quick Stats</h4>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #34495e;">
+                        <span style="color: #bdc3c7; font-size: 0.85em;">Total Routines</span>
+                        <span style="color: #e74c3c; font-weight: 600;">{{routines.length}}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #34495e;">
+                        <span style="color: #bdc3c7; font-size: 0.85em;">Account Status</span>
+                        <span style="color: #27ae60; font-weight: 600;">Active</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 8px 0;">
+                        <span style="color: #bdc3c7; font-size: 0.85em;">Member Since</span>
+                        <span style="color: #bdc3c7; font-size: 0.85em;">2024</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <a href="/personal/edit" 
+                   style="
+                       display: flex;
+                       align-items: center;
+                       justify-content: center;
+                       gap: 8px;
+                       padding: 12px 20px;
+                       color: #ecf0f1;
+                       text-decoration: none;
+                       border-radius: 8px;
+                       border: 1px solid #e74c3c;
+                       font-weight: 500;
+                       transition: all 0.3s;
+                   "
+                   onmouseover="this.style.background='linear-gradient(135deg, #e74c3c, #c0392b)'; this.style.borderColor='#ff6b6b';" 
+                   onmouseout="this.style.background='linear-gradient(135deg, #34495e, #2c3e50)'; this.style.borderColor='#e74c3c';">
+                    Edit Profile
+                </a>
+                
+                <a href="/main" 
+                   style="
+                       display: flex;
+                       align-items: center;
+                       justify-content: center;
+                       gap: 8px;
+                       padding: 12px 20px;
+                       background: linear-gradient(135deg, #e74c3c, #c0392b);
+                       color: white;
+                       text-decoration: none;
+                       border-radius: 8px;
+                       font-weight: 600;
+                       box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+                       transition: all 0.3s;
+                   "
+                   onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(231, 76, 60, 0.4)';" 
+                   onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(231, 76, 60, 0.3)';">
+                    Start Workout
+                </a>
+            </div>
+        </div>
+        
+    </div>
+</div>
+
+
+
+<script src="/scripts/profile.js"></script>

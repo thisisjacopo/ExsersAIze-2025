@@ -1,0 +1,52 @@
+<div style="display: flex; align-items: center; justify-content: center; min-height: 80vh; padding: 20px;">
+    <div style="text-align: center; max-width: 500px; width: 100%;">
+        <h1 style="color: #f9f9f9; margin-bottom: 30px; font-size: 2.5em;">Create New Routine</h1>
+        <p style="color: #666; margin-bottom: 40px; font-size: 1.2em;">Give your new workout routine a memorable name</p>
+        
+        <form action="/personal/addroutine" method="POST" style="width: 100%;">
+            <input 
+                type="text" 
+                name="routineValue" 
+                placeholder="Enter routine name (e.g., Morning Cardio, Evening Strength)" 
+                required
+                style="width: 100%; padding: 15px; font-size: 1.1em; border: 2px solid #ddd; border-radius: 8px; margin-bottom: 25px; box-sizing: border-box;"
+            >
+            
+            <div style="display: flex; gap: 15px; justify-content: center;">
+                <button 
+                    type="submit" 
+                    style="padding: 15px 30px; font-size: 1.1em; background-color: #ff6b6b; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;"
+                >
+                    Create Routine
+                </button>
+                
+                <a 
+                    href="/personal/profile" 
+                    style="padding: 15px 30px; font-size: 1.1em; background-color: #666; color: #f9f9f9; border: none; border-radius: 8px; text-decoration: none; display: inline-block; font-weight: bold;"
+                >
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+button:hover {
+    background-color: #ff5252 !important;
+    transform: translateY(-2px);
+    transition: all 0.2s ease;
+}
+
+a:hover {
+    background-color: #555 !important;
+    transform: translateY(-2px);
+    transition: all 0.2s ease;
+}
+
+input:focus {
+    border-color: #ff6b6b !important;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+}
+</style>
